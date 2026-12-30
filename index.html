@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>見山 2.0</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f4;--surface:#fbfcfb;--text:#182420;--dim:#5d6f68;--border:#d9e2dc;--accent:#2e4a3f;--on-accent:#f4f7f4;--seal:#a63a2e}
+@media(prefers-color-scheme:dark){:root{--bg:#101613;--surface:#18201c;--text:#e8efea;--dim:#9db3a8;--border:#2a3831;--accent:#9fc6b2;--on-accent:#122019}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Songti TC","Noto Serif TC",serif;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 90px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
+.seal{background:var(--seal);color:#fff;width:44px;height:44px;display:grid;place-items:center;border-radius:6px;font-size:15px;line-height:1.15;text-align:center;flex:none}
+h1{font-size:30px;margin:0;letter-spacing:.2em}h2{font-size:20px;margin:22px 0 10px}h3{margin:0 0 6px}
+.sub{color:var(--dim);margin:2px 0 0;font-size:14px}
+nav{margin-left:auto;display:flex;gap:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:wait}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin:14px 0}
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;color:#fff;background:#24352e}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.62))}
+.hero .inner{position:relative;padding:22px;width:100%}
+.hero .lines{font-size:clamp(22px,6vw,32px);line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero .meta{opacity:.9;font-size:14px}
+textarea,input[type=text]{width:100%;font:inherit;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font-size:14px;padding:6px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.note{color:var(--dim);font-size:14px}
+.poem{border-top:1px solid var(--border);padding:14px 0}
+.poem:first-of-type{border-top:none}
+.poem .num{color:var(--dim);font-size:13px;letter-spacing:.15em}
+.poem .verse{font-size:19px;line-height:1.7}
+.poem .src{color:var(--dim);font-size:14px}
+.poem .why{font-size:14px;color:var(--dim)}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.today-verse{font-size:22px;line-height:1.7}
+img.preview{width:100%;border-radius:12px;display:block}
+footer{color:var(--dim);font-size:13px;text-align:center;margin-top:30px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="seal">見<br>山</div>
+  <div><h1>見山</h1><p class="sub">看見美景，說兩句 · 2.0</p></div>
+  <nav>
+    <button id="nav-home">首頁</button>
+    <button id="nav-browse">逛逛</button>
+    <button id="nav-saved">收藏</button>
+  </nav>
+</header>
+
+<main id="view-home">
+  <section class="card" id="today-card"></section>
+
+  <section class="card">
+    <h2>說一句大白話</h2>
+    <p class="note">眼前的景，或此刻的感受，一句就好。</p>
+    <textarea id="input" rows="2" maxlength="200" placeholder="例如：雪山頂上，風把雲吹開了"></textarea>
+    <div class="chips" id="examples"></div>
+    <div class="row">
+      <button class="primary" id="write-btn">為我寫兩句</button>
+      <span class="note" id="write-note"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>用我的照片</h2>
+    <p class="note">GitHub 版先說實話：這一版還不能看懂照片。照片會作你這張詩笺的底圖，請你再補一句當時看見的，兩句就扣著這句寫。照片只留在你這台裝置的瀏覽器裡，不上傳、不保存。</p>
+    <input type="file" id="photo-input" accept="image/*">
+    <div id="photo-preview" class="hidden" style="margin-top:12px"><img class="preview" id="photo-img" alt="你選的照片"></div>
+    <div style="margin-top:12px"><input type="text" id="photo-desc" maxlength="200" placeholder="補一句：例如 廬山雪後，亭子在霧裡"></div>
+    <div class="row"><button class="primary" id="photo-btn">用這張照片寫兩句</button><span class="note" id="photo-note"></span></div>
+  </section>
+</main>
+
+<main id="view-result" class="hidden"></main>
+<main id="view-browse" class="hidden"></main>
+<main id="view-saved" class="hidden"></main>
+
+<footer>收藏、歷史與糾錯回報只存在這台裝置的瀏覽器本機。古詩出處核對不過的，不放出來。</footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
